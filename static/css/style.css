@@ -3131,3 +3131,136 @@ pre,
     padding: 0 0 10px;
   }
 }
+
+/* En-tête mobile (< 800 px) : une seule ligne (logo, langue, profil, ☰).
+   Le menu et la recherche s'ouvrent dans un panneau sous la ligne. */
+.nav-toggle {
+  display: none;
+}
+@media screen and (max-width: 799px) {
+  #header-main > .outer {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    padding: 0 8px 0 0;
+  }
+  #header-main .outer #logolong {
+    margin-right: auto;
+  }
+  #header-main .outer .right-nav {
+    position: static;
+    float: none;
+  }
+  #header-main .outer #sub-nav {
+    float: none;
+    padding: 12px 6px;
+  }
+  .nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: 2px;
+    padding: 0;
+    font-size: 1.3em;
+    color: var(--text);
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .nav-toggle:hover,
+  #header.nav-open .nav-toggle {
+    color: var(--link);
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+  .nav-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  #header.nav-open .nav-toggle .fa-bars:before {
+    content: "\f00d"; /* croix */
+  }
+
+  /* Panneau : fermé par défaut */
+  #main-nav-mobile,
+  #header #main-nav-mobile {
+    display: none;
+  }
+  #header.nav-open #main-nav-mobile {
+    display: block;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    padding: 6px 0 14px;
+    border-top: 1px solid #eceff2;
+    box-shadow: 0 8px 16px rgba(16, 24, 40, 0.08);
+  }
+  #main-nav-mobile #navigation {
+    display: block;
+  }
+  #main-nav-mobile ul,
+  #main-nav-mobile div > ul {
+    margin: 0;
+    padding: 0;
+  }
+  #main-nav-mobile ul li,
+  #main-nav-mobile li {
+    display: block;
+    float: none;
+    margin: 0;
+  }
+  #main-nav-mobile li a,
+  #main-nav-mobile .main-dropdown-menu > a {
+    display: block;
+    padding: 0 20px;
+    line-height: 44px;
+    font-size: 1.05em;
+  }
+  /* Sous-menus toujours visibles, en retrait */
+  #main-nav-mobile .main-dropdown-menu {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    padding-left: 16px;
+    background: none;
+  }
+  #main-nav-mobile .main-dropdown-menu a {
+    line-height: 38px;
+    font-size: 0.95em;
+    color: var(--text-muted);
+  }
+  #main-nav-mobile .caret {
+    display: none;
+  }
+  #main-nav-mobile table.search-form,
+  #main-nav-mobile table.search-form tbody,
+  #main-nav-mobile table.search-form tr,
+  #main-nav-mobile table.search-form td {
+    display: block;
+    width: auto;
+    max-width: none;
+    padding: 0;
+  }
+  #main-nav-mobile table.search-form {
+    margin: 10px 20px 0;
+  }
+  #main-nav-mobile .search-form-input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    height: 42px;
+    padding: 0 14px;
+    font: inherit;
+    border: 1px solid #d5dbe1;
+    border-radius: 999px;
+  }
+
+  /* Le contenu commence juste sous la ligne */
+  #container > .outer {
+    margin-top: 64px;
+  }
+}

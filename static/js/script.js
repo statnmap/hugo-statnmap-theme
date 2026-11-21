@@ -11,6 +11,22 @@
         e.stopPropagation();
     });
 
+    // Menu mobile : le bouton ☰ ouvre et ferme le panneau (menu + recherche)
+    function setNav(open) {
+        $('#header').toggleClass('nav-open', open);
+        $('#nav-toggle').attr('aria-expanded', open ? 'true' : 'false');
+    }
+    $(document).on('click', '#nav-toggle', function (e) {
+        e.stopPropagation();
+        setNav(!$('#header').hasClass('nav-open'));
+    }).on('click', '#main-nav-mobile', function (e) {
+        e.stopPropagation();
+    }).on('click', function () {
+        setNav(false);
+    }).on('keydown', function (e) {
+        if (e.key === 'Escape') { setNav(false); }
+    });
+
     // To Top
     if ($('#sidebar').length) {
         $(document).on('scroll', function () {
