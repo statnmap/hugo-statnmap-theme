@@ -3310,3 +3310,193 @@ pre,
 #recent-post li .item-thumbnail .thumbnail {
   border-radius: 6px;
 }
+
+/* ==========================================================================
+   Sans barre latérale : une colonne centrée (~900 px de contenu).
+   Les bannières (1024 px) et figures des anciens articles ne sont pas agrandies.
+   ========================================================================== */
+#container > .outer {
+  display: block;
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 20px;
+}
+#main,
+#container #main {
+  float: none;
+  width: auto;
+  margin: 0;
+}
+@media screen and (max-width: 639px) {
+  #container > .outer {
+    padding: 0 10px;
+  }
+}
+
+/* En-tête : phrase de présentation, sur les écrans larges seulement
+   (ailleurs, elle est dans le pied de page). */
+.header-inner .site-tagline {
+  display: none;
+  float: left;
+  height: 64px;
+  line-height: 64px;
+  padding: 0 12px 0 4px;
+  font-size: 0.9em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+@media screen and (min-width: 1280px) {
+  .header-inner .site-tagline {
+    display: block;
+  }
+}
+
+/* Recherche : une loupe qui ouvre le champ sous l'en-tête. */
+#header .outer .right-nav {
+  align-items: center;
+}
+.search-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 12px 4px;
+  padding: 0;
+  font-size: 1.05em;
+  color: var(--text);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.search-toggle:hover,
+#header.search-open .search-toggle {
+  color: var(--link);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+.search-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.header-search {
+  display: none;
+  position: absolute;
+  top: 64px;
+  right: 20px;
+  width: min(420px, calc(100vw - 20px));
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #e1e6ec;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 8px 16px rgba(16, 24, 40, 0.08);
+  box-sizing: border-box;
+  z-index: 20;
+}
+#header.search-open .header-search {
+  display: block;
+}
+.header-search-input {
+  display: block;
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--text);
+  border: 1px solid #d5dbe1;
+  border-radius: 999px;
+  outline: none;
+}
+.header-search-input:focus {
+  border-color: var(--link);
+}
+@media screen and (max-width: 799px) {
+  .search-toggle {
+    margin: 0 2px;
+  }
+  .header-search {
+    right: 10px;
+  }
+}
+
+/* Accueil : courte présentation au-dessus des articles (page 1). */
+.home-intro {
+  margin: 28px 4px 8px;
+}
+.home-intro-tagline {
+  margin: 0 0 0.3em;
+  font-size: 1.6em;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #23272b;
+  letter-spacing: -0.01em;
+}
+.home-intro-text {
+  margin: 0;
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.home-intro-text a {
+  color: var(--link);
+  font-weight: 600;
+}
+@media screen and (max-width: 639px) {
+  .home-intro {
+    margin: 18px 6px 4px;
+  }
+  .home-intro-tagline {
+    font-size: 1.3em;
+  }
+}
+
+/* Pied de page : phrase, réseaux sociaux, copyright. */
+#site-footer {
+  margin-top: 48px;
+  padding: 32px 20px 28px;
+  background: #fff;
+  border-top: 1px solid #e6eaef;
+  text-align: center;
+  color: var(--text-muted);
+}
+.site-footer-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.site-footer-tagline {
+  margin: 0 0 0.6em;
+  font-size: 1.05em;
+  font-weight: 600;
+  color: var(--text);
+}
+.site-footer-social {
+  margin: 0 auto 0.8em;
+  border-collapse: collapse;
+}
+.site-footer-social td {
+  padding: 0 9px;
+}
+.site-footer-social a {
+  font-size: 1.35em;
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+.site-footer-social a:hover {
+  color: var(--link);
+}
+.site-footer-copyright {
+  margin: 0;
+  font-size: 0.82em;
+}
+.site-footer-copyright a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(107, 112, 117, 0.4);
+}
+/* Pages courtes : le pied de page reste en bas de l'écran. */
+#container > .outer {
+  min-height: calc(100vh - 300px);
+}

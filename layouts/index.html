@@ -3,6 +3,12 @@
 <section class="archives-wrap">
   <div class="archives">
     {{ $paginator := .Paginate (where  .Site.RegularPages "Type" "post") }}
+    {{ if and (eq $paginator.PageNumber 1) (or site.Params.bio site.Params.intro) }}
+    <div class="home-intro">
+      {{ with site.Params.bio }}<p class="home-intro-tagline">{{ . }}</p>{{ end }}
+      {{ with site.Params.intro }}<p class="home-intro-text">{{ . | markdownify }}</p>{{ end }}
+    </div>
+    {{ end }}
     {{ range $paginator.Pages }}
       {{ partial "article_with_thumbnail" . }}
     {{ end }}

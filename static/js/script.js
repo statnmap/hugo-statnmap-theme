@@ -27,6 +27,23 @@
         if (e.key === 'Escape') { setNav(false); }
     });
 
+    // Recherche : la loupe ouvre le champ de l'en-tête
+    function setSearch(open) {
+        $('#header').toggleClass('search-open', open);
+        $('#search-toggle').attr('aria-expanded', open ? 'true' : 'false');
+        if (open) { $('#header-search .header-search-input').trigger('focus'); }
+    }
+    $(document).on('click', '#search-toggle', function (e) {
+        e.stopPropagation();
+        setSearch(!$('#header').hasClass('search-open'));
+    }).on('click', '#header-search', function (e) {
+        e.stopPropagation();
+    }).on('click', function () {
+        setSearch(false);
+    }).on('keydown', function (e) {
+        if (e.key === 'Escape') { setSearch(false); }
+    });
+
     // To Top
     if ($('#sidebar').length) {
         $(document).on('scroll', function () {

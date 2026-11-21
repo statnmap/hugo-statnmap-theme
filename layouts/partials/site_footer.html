@@ -1,0 +1,17 @@
+{{/* Pied de page visible, calculé page par page (langue courante) :
+     phrase de présentation, réseaux sociaux et RSS, copyright. */}}
+<footer id="site-footer">
+  <div class="site-footer-inner">
+    {{ with site.Params.bio }}<p class="site-footer-tagline">{{ . }}</p>{{ end }}
+    <table class="site-footer-social">
+      <tr>
+        {{ partial "social" . }}
+        <td><a href="{{ "post/index.xml" | relLangURL }}" target="_blank" title="RSS"><i class="fas fa-rss"></i></a></td>
+      </tr>
+    </table>
+    <p class="site-footer-copyright">
+      &copy; {{ now.Format "2006" }}
+      {{ with site.Params.copyright }}{{ . | markdownify }}{{ end }}
+    </p>
+  </div>
+</footer>

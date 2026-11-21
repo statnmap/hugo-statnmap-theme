@@ -1,11 +1,4 @@
-<footer id="footer">
-  <div class="outer">
-    <div id="footer-info" class="inner">
-      &copy; {{ now.Format "2006"}}
-      {{ with .Site.Params.copyright }}{{ . | markdownify}}{{ end }}
-    </div>
-  </div>
-</footer>
-
+{{/* Appelé en partialCached (une seule fois pour tout le site) : seulement les scripts.
+     Le pied de page visible est dans site_footer.html, calculé page par page. */}}
 {{ partial "footer_js" . }}
 {{ partial "footer_custom_js" . }}

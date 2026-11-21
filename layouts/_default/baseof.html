@@ -4,16 +4,8 @@
 	{{ partial "header" . }}
    	
  	<div class="outer">
-    <div id="sideleft">
-   	{{ if not .Params.disable_profile }}
-    	{{ partialCached "profile" . }}
-    {{ end }}
-
-   	{{ if not .Params.disable_widgets }}
-    	{{ partial "sidebar" . }}
-    {{ end }}
-    </div>
-
+    {{/* Plus de barre latérale : la phrase de présentation est dans l'en-tête
+         et le pied de page, les réseaux sociaux dans le pied de page. */}}
     <section id="main">
     {{ block "main" . }}{{ end }}
     </section>
@@ -21,6 +13,8 @@
 	</div>
 </div>
 
+{{ partial "site_footer" . }}
+{{/* « footer » reste en cache (scripts communs) : ne rien y mettre qui dépende de la langue. */}}
 {{ partialCached "footer" . }}
 </body>
 </html>

@@ -13,6 +13,7 @@
         <img class="logolong" src="{{ . | absURL }}">
         {{end}}
       </a>
+      {{ if not .IsHome }}{{ with site.Params.bio }}<span class="site-tagline">{{ . }}</span>{{ end }}{{ end }}
       <nav id="main-nav">
          <div href="{{ .Permalink | relLangURL }}" class="navbar-collapse collapse" id="navigation">
             <ul class="nav navbar-nav navbar-right">
@@ -33,18 +34,20 @@
             </ul>
           </div>
       </nav>
-        <nav id="sub-nav">
-          <div class="profile" id="profile-nav">
-            <a id="profile-anchor" href="javascript:;"><img class="avatar" src="{{ .Site.Params.avatar | absURL }}"><i class="fa fa-caret-down"></i></a>
-          </div>
-        </nav>
         <nav class="right-nav">
+          <button id="search-toggle" class="search-toggle" type="button" aria-controls="header-search" aria-expanded="false" aria-label="{{ i18n "search-placeholder" }}">
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+          </button>
           {{ if hugo.IsMultilingual }}
           <div class="lang-switcher-nav">
             {{ partial "widgets/language_switcher" . }}
           </div>
           {{ end }}  
         </nav>   
+        <form id="header-search" class="header-search" action="//google.com/search" method="get" accept-charset="UTF-8" role="search">
+          <input type="search" name="q" class="header-search-input" placeholder="{{ i18n "search-placeholder" }}" aria-label="{{ i18n "search-placeholder" }}">
+          <input type="hidden" name="as_sitesearch" value="{{ .Site.BaseURL | absLangURL }}" />
+        </form>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-controls="main-nav-mobile" aria-expanded="false" aria-label="Menu">
           <i class="fas fa-bars" aria-hidden="true"></i>
         </button>
@@ -70,19 +73,6 @@
           {{ end }}
         </ul>
       </div>
-            
-    <table class="menu outer search-form">
-      <tbody>
-          <tr>
-          <td>
-          <form id="search" action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form">
-          <input type="text" name="q" class="search-form-input" placeholder="Search">
-          <input type="hidden" name="as_sitesearch" value="{{ .Site.BaseURL | absLangURL }}" />
-          </form>
-        </td>
-      </tr>
-      </tbody>
-    </table>
   </div>  
 </header>
 
