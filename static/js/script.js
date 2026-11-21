@@ -74,6 +74,11 @@
         }
     });
 
+    // Bouton EN / FR : le choix est mémorisé et passe avant la langue du navigateur
+    $(document).on('click', '.lang-switcher a[hreflang]', function () {
+        try { localStorage.setItem('lang', $(this).attr('hreflang')); } catch (e) {}
+    });
+
     // To Top
     if ($('#sidebar').length) {
         $(document).on('scroll', function () {

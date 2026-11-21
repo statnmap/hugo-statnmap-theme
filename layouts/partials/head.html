@@ -18,6 +18,43 @@
       <link href="{{ site.LanguagePrefix }}/{{ .RelPermalink }}" rel="feed" type="application/rss+xml" title="{{ site.Title }}" />
     {{ end }}
     <link rel="canonical" href="{{ .Params.url | absLangURL }}"/>
+    {{- /* Versions dans les autres langues, pour les moteurs de recherche */}}
+    {{- if .IsTranslated }}
+    {{- range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}" />
+    {{- end }}
+    {{- $default := (index site.Languages 0).Lang }}
+    {{- range where .AllTranslations "Lang" $default }}
+    <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
+    {{- end }}
+    {{- end }}
+    {{- /* Accueil de la langue par défaut, visiteur arrivant de l'extérieur : envoyé vers l'accueil
+         de la langue choisie avec le bouton EN / FR (mémorisée), sinon de la langue du navigateur.
+         Pas de boucle possible : ce script n'existe que sur cet accueil, et il ne renvoie que vers
+         l'accueil d'une AUTRE langue, qui ne contient pas ce script. */}}
+    {{- if and .IsHome (eq .Lang (index site.Languages 0).Lang) }}
+    <script>
+    (function () {
+      try {
+        if (document.referrer && document.referrer.indexOf(location.host) !== -1) { return; }
+        var here = {{ .Lang }};
+        var homes = { {{- range $i, $p := .AllTranslations }}{{ if $i }}, {{ end }}{{ $p.Lang }}: {{ $p.RelPermalink }}{{ end -}} };
+        var go = function (l) {
+          if (l === here) { return true; }
+          if (homes[l]) { location.replace(homes[l]); return true; }
+          return false;
+        };
+        var saved = null;
+        try { saved = localStorage.getItem('lang'); } catch (e) {}
+        if (saved && go(saved)) { return; }
+        var langs = navigator.languages || [navigator.language || ''];
+        for (var i = 0; i < langs.length; i++) {
+          if (go((langs[i] || '').slice(0, 2).toLowerCase())) { return; }
+        }
+      } catch (e) {}
+    })();
+    </script>
+    {{- end }}
     <link rel="stylesheet" href="{{ "css/fonts.css" | absURL }}">
     <link rel="stylesheet" href="{{ "css/style.css" | absURL }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
