@@ -44,6 +44,36 @@
         if (e.key === 'Escape') { setSearch(false); }
     });
 
+    // Thème clair / sombre : par défaut, le réglage de l'appareil ;
+    // le bouton force l'autre thème et le mémorise (localStorage).
+    var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function currentTheme() {
+        var t = document.documentElement.getAttribute('data-theme');
+        if (t === 'dark' || t === 'light') { return t; }
+        return (darkQuery && darkQuery.matches) ? 'dark' : 'light';
+    }
+    function syncComments() {
+        // Commentaires utterances : même thème que la page
+        var frame = document.querySelector('.utterances-frame');
+        if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage(
+                { type: 'set-theme', theme: currentTheme() === 'dark' ? 'github-dark' : 'github-light' },
+                'https://utteranc.es');
+        }
+    }
+    $(document).on('click', '#theme-toggle', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        syncComments();
+    });
+    window.addEventListener('message', function (e) {
+        // l'iframe des commentaires a fini de charger : lui donner le bon thème
+        if (e.origin === 'https://utteranc.es' && document.documentElement.getAttribute('data-theme')) {
+            syncComments();
+        }
+    });
+
     // To Top
     if ($('#sidebar').length) {
         $(document).on('scroll', function () {

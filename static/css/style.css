@@ -3500,3 +3500,376 @@ pre,
 #container > .outer {
   min-height: calc(100vh - 300px);
 }
+
+/* ==========================================================================
+   Mode sombre : suit le réglage de l'appareil (prefers-color-scheme).
+   Les couleurs passent par les variables ; les blancs écrits en dur dans
+   l'ancien CSS sont repris ici. Préfixe « html » : passer devant personal.css.
+   ========================================================================== */
+:root {
+  --card-bg: #fff;
+  --header-bg: #fff;
+  --border: #e1e6ec;
+  --heading: #23272b;
+  color-scheme: light dark;
+}
+/* Sombre si l'appareil le demande, sauf choix « clair » avec le bouton. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --text: #d8e0ea;
+    --text-muted: #9fb1c6;
+    --heading: #eef3f9;
+    --title: #7cc0f2;
+    --link: #7cc0f2;
+    --link-hover: #a9d6f7;
+    --accent: #38b7ea;
+    --accent-soft: rgba(56, 183, 234, 0.12);
+    --accent-border: rgba(56, 183, 234, 0.35);
+    --page-bg: #0d1626;
+    --card-bg: #15233a;
+    --header-bg: #111d32;
+    --border: #263a57;
+  }
+
+  /* Surfaces */
+  html:not([data-theme="light"]) body,
+  html:not([data-theme="light"]) #main {
+    background: var(--page-bg);
+    color: var(--text);
+  }
+  html:not([data-theme="light"]) #header,
+  html:not([data-theme="light"]) #main-nav-mobile,
+  html:not([data-theme="light"]) .header-search,
+  html:not([data-theme="light"]) #main-nav .main-dropdown-menu,
+  html:not([data-theme="light"]) #main-nav-mobile .main-dropdown-menu,
+  html:not([data-theme="light"]) #header .outer .lang-switcher .main-dropdown-menu li {
+    background: var(--header-bg);
+    background-color: var(--header-bg);
+  }
+  html:not([data-theme="light"]) #header {
+    box-shadow: 0 1px 0 var(--border);
+  }
+  html:not([data-theme="light"]) .article-inner,
+  html:not([data-theme="light"]) #comments,
+  html:not([data-theme="light"]) .archive-article,
+  html:not([data-theme="light"]) .archives .article,
+  html:not([data-theme="light"]) .related-articles,
+  html:not([data-theme="light"]) .article-share-box,
+  html:not([data-theme="light"]) #site-footer {
+    background: var(--card-bg);
+  }
+  html:not([data-theme="light"]) #site-footer,
+  html:not([data-theme="light"]) .header-sub,
+  html:not([data-theme="light"]) #header.nav-open #main-nav-mobile {
+    border-color: var(--border);
+  }
+  html:not([data-theme="light"]) .header-search {
+    border-color: var(--border);
+  }
+
+  /* Textes et titres */
+  html:not([data-theme="light"]) #header a,
+  html:not([data-theme="light"]) #header a:visited {
+    color: var(--text);
+  }
+  html:not([data-theme="light"]) #header a:hover {
+    color: var(--link);
+  }
+  html:not([data-theme="light"]) .article-title,
+  html:not([data-theme="light"]) a.article-title:visited,
+  html:not([data-theme="light"]) .related-articles .title a {
+    color: var(--title);
+  }
+  html:not([data-theme="light"]) .archives .article-header h1,
+  html:not([data-theme="light"]) .article-entry h1,
+  html:not([data-theme="light"]) .article-entry h2,
+  html:not([data-theme="light"]) .article-entry h3,
+  html:not([data-theme="light"]) .article-entry h4,
+  html:not([data-theme="light"]) .article-entry h5,
+  html:not([data-theme="light"]) .article-entry h6,
+  html:not([data-theme="light"]) .home-intro-tagline {
+    color: var(--heading);
+  }
+  html:not([data-theme="light"]) .article-entry,
+  html:not([data-theme="light"]) .article-entry p,
+  html:not([data-theme="light"]) .article-entry li {
+    color: var(--text);
+  }
+  html:not([data-theme="light"]) .article-entry td,
+  html:not([data-theme="light"]) .article-entry th {
+    border-color: var(--border);
+  }
+  html:not([data-theme="light"]) #page-nav a:hover {
+    color: #0d1626;
+  }
+
+  /* Pastilles, champs, boutons */
+  html:not([data-theme="light"]) .article-header .article-meta .article-category + .article-category .article-category-link {
+    border-color: #33496d;
+  }
+  html:not([data-theme="light"]) .header-search-input {
+    background: #0a1321;
+    border-color: #33496d;
+    color: var(--text);
+  }
+  html:not([data-theme="light"]) .article-entry .code-folding-btn {
+    background: var(--card-bg);
+    border-color: #33496d;
+  }
+
+  /* Code */
+  html:not([data-theme="light"]) .article-entry pre {
+    background: #0a1321;
+    border-color: var(--border);
+    border-left-color: #3e5680;
+  }
+  html:not([data-theme="light"]) code,
+  html:not([data-theme="light"]) .article-entry code {
+    background-color: #1d2d48;
+    color: #ffb072;
+  }
+  html:not([data-theme="light"]) .article-entry pre code {
+    background: transparent;
+    color: var(--text);
+  }
+  /* highlight.js : le thème « github » est fait pour un fond clair */
+  html:not([data-theme="light"]) .hljs { color: var(--text); background: transparent; }
+  html:not([data-theme="light"]) .hljs-comment, html:not([data-theme="light"]) .hljs-quote, html:not([data-theme="light"]) .hljs-meta { color: #8b949e; }
+  html:not([data-theme="light"]) .hljs-keyword, html:not([data-theme="light"]) .hljs-selector-tag, html:not([data-theme="light"]) .hljs-subst { color: #ff7b72; }
+  html:not([data-theme="light"]) .hljs-string, html:not([data-theme="light"]) .hljs-doctag, html:not([data-theme="light"]) .hljs-regexp { color: #a5d6ff; }
+  html:not([data-theme="light"]) .hljs-number, html:not([data-theme="light"]) .hljs-literal, html:not([data-theme="light"]) .hljs-attr,
+  html:not([data-theme="light"]) .hljs-attribute, html:not([data-theme="light"]) .hljs-variable, html:not([data-theme="light"]) .hljs-template-variable { color: #79c0ff; }
+  html:not([data-theme="light"]) .hljs-title, html:not([data-theme="light"]) .hljs-section, html:not([data-theme="light"]) .hljs-name, html:not([data-theme="light"]) .hljs-selector-id { color: #d2a8ff; }
+  html:not([data-theme="light"]) .hljs-built_in, html:not([data-theme="light"]) .hljs-type, html:not([data-theme="light"]) .hljs-class .hljs-title, html:not([data-theme="light"]) .hljs-symbol, html:not([data-theme="light"]) .hljs-bullet { color: #ffa657; }
+
+  /* Images des articles : les figures R ont souvent un fond transparent ou
+     blanc. Un fond blanc les garde lisibles, une luminosité un peu baissée
+     évite l'éblouissement. Les bannières et miniatures ne changent pas. */
+  html:not([data-theme="light"]) .article-entry img {
+    background: #fff;
+    border-radius: 4px;
+    filter: brightness(0.92);
+  }
+  html:not([data-theme="light"]) .site-footer-copyright a {
+    color: var(--text-muted);
+  }
+  html:not([data-theme="light"]) .article-banner,
+  html:not([data-theme="light"]) .archives .thumbnail-image,
+  html:not([data-theme="light"]) .archives .thumbnail-banner {
+    filter: brightness(0.9);
+  }
+
+  html:not([data-theme="light"]) .theme-toggle .icon-dark { display: none; }
+  html:not([data-theme="light"]) .theme-toggle .icon-light { display: inline; }
+}
+/* Sombre choisi avec le bouton, quel que soit le réglage de l'appareil. */
+
+:root[data-theme="dark"] {
+  --text: #d8e0ea;
+  --text-muted: #9fb1c6;
+  --heading: #eef3f9;
+  --title: #7cc0f2;
+  --link: #7cc0f2;
+  --link-hover: #a9d6f7;
+  --accent: #38b7ea;
+  --accent-soft: rgba(56, 183, 234, 0.12);
+  --accent-border: rgba(56, 183, 234, 0.35);
+  --page-bg: #0d1626;
+  --card-bg: #15233a;
+  --header-bg: #111d32;
+  --border: #263a57;
+}
+
+/* Surfaces */
+html[data-theme="dark"] body,
+html[data-theme="dark"] #main {
+  background: var(--page-bg);
+  color: var(--text);
+}
+html[data-theme="dark"] #header,
+html[data-theme="dark"] #main-nav-mobile,
+html[data-theme="dark"] .header-search,
+html[data-theme="dark"] #main-nav .main-dropdown-menu,
+html[data-theme="dark"] #main-nav-mobile .main-dropdown-menu,
+html[data-theme="dark"] #header .outer .lang-switcher .main-dropdown-menu li {
+  background: var(--header-bg);
+  background-color: var(--header-bg);
+}
+html[data-theme="dark"] #header {
+  box-shadow: 0 1px 0 var(--border);
+}
+html[data-theme="dark"] .article-inner,
+html[data-theme="dark"] #comments,
+html[data-theme="dark"] .archive-article,
+html[data-theme="dark"] .archives .article,
+html[data-theme="dark"] .related-articles,
+html[data-theme="dark"] .article-share-box,
+html[data-theme="dark"] #site-footer {
+  background: var(--card-bg);
+}
+html[data-theme="dark"] #site-footer,
+html[data-theme="dark"] .header-sub,
+html[data-theme="dark"] #header.nav-open #main-nav-mobile {
+  border-color: var(--border);
+}
+html[data-theme="dark"] .header-search {
+  border-color: var(--border);
+}
+
+/* Textes et titres */
+html[data-theme="dark"] #header a,
+html[data-theme="dark"] #header a:visited {
+  color: var(--text);
+}
+html[data-theme="dark"] #header a:hover {
+  color: var(--link);
+}
+html[data-theme="dark"] .article-title,
+html[data-theme="dark"] a.article-title:visited,
+html[data-theme="dark"] .related-articles .title a {
+  color: var(--title);
+}
+html[data-theme="dark"] .archives .article-header h1,
+html[data-theme="dark"] .article-entry h1,
+html[data-theme="dark"] .article-entry h2,
+html[data-theme="dark"] .article-entry h3,
+html[data-theme="dark"] .article-entry h4,
+html[data-theme="dark"] .article-entry h5,
+html[data-theme="dark"] .article-entry h6,
+html[data-theme="dark"] .home-intro-tagline {
+  color: var(--heading);
+}
+html[data-theme="dark"] .article-entry,
+html[data-theme="dark"] .article-entry p,
+html[data-theme="dark"] .article-entry li {
+  color: var(--text);
+}
+html[data-theme="dark"] .article-entry td,
+html[data-theme="dark"] .article-entry th {
+  border-color: var(--border);
+}
+html[data-theme="dark"] #page-nav a:hover {
+  color: #0d1626;
+}
+
+/* Pastilles, champs, boutons */
+html[data-theme="dark"] .article-header .article-meta .article-category + .article-category .article-category-link {
+  border-color: #33496d;
+}
+html[data-theme="dark"] .header-search-input {
+  background: #0a1321;
+  border-color: #33496d;
+  color: var(--text);
+}
+html[data-theme="dark"] .article-entry .code-folding-btn {
+  background: var(--card-bg);
+  border-color: #33496d;
+}
+
+/* Code */
+html[data-theme="dark"] .article-entry pre {
+  background: #0a1321;
+  border-color: var(--border);
+  border-left-color: #3e5680;
+}
+html[data-theme="dark"] code,
+html[data-theme="dark"] .article-entry code {
+  background-color: #1d2d48;
+  color: #ffb072;
+}
+html[data-theme="dark"] .article-entry pre code {
+  background: transparent;
+  color: var(--text);
+}
+/* highlight.js : le thème « github » est fait pour un fond clair */
+html[data-theme="dark"] .hljs { color: var(--text); background: transparent; }
+html[data-theme="dark"] .hljs-comment, html[data-theme="dark"] .hljs-quote, html[data-theme="dark"] .hljs-meta { color: #8b949e; }
+html[data-theme="dark"] .hljs-keyword, html[data-theme="dark"] .hljs-selector-tag, html[data-theme="dark"] .hljs-subst { color: #ff7b72; }
+html[data-theme="dark"] .hljs-string, html[data-theme="dark"] .hljs-doctag, html[data-theme="dark"] .hljs-regexp { color: #a5d6ff; }
+html[data-theme="dark"] .hljs-number, html[data-theme="dark"] .hljs-literal, html[data-theme="dark"] .hljs-attr,
+html[data-theme="dark"] .hljs-attribute, html[data-theme="dark"] .hljs-variable, html[data-theme="dark"] .hljs-template-variable { color: #79c0ff; }
+html[data-theme="dark"] .hljs-title, html[data-theme="dark"] .hljs-section, html[data-theme="dark"] .hljs-name, html[data-theme="dark"] .hljs-selector-id { color: #d2a8ff; }
+html[data-theme="dark"] .hljs-built_in, html[data-theme="dark"] .hljs-type, html[data-theme="dark"] .hljs-class .hljs-title, html[data-theme="dark"] .hljs-symbol, html[data-theme="dark"] .hljs-bullet { color: #ffa657; }
+
+/* Images des articles : les figures R ont souvent un fond transparent ou
+   blanc. Un fond blanc les garde lisibles, une luminosité un peu baissée
+   évite l'éblouissement. Les bannières et miniatures ne changent pas. */
+html[data-theme="dark"] .article-entry img {
+  background: #fff;
+  border-radius: 4px;
+  filter: brightness(0.92);
+}
+html[data-theme="dark"] .site-footer-copyright a {
+  color: var(--text-muted);
+}
+html[data-theme="dark"] .article-banner,
+html[data-theme="dark"] .archives .thumbnail-image,
+html[data-theme="dark"] .archives .thumbnail-banner {
+  filter: brightness(0.9);
+}
+
+html[data-theme="dark"] .theme-toggle .icon-dark { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-light { display: inline; }
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Bouton clair / sombre (lune en clair, soleil en sombre). */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 12px 2px;
+  padding: 0;
+  font-size: 1.05em;
+  color: var(--text);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  color: var(--link);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.theme-toggle .icon-light { display: none; }
+@media screen and (max-width: 799px) {
+  .theme-toggle { margin: 0 2px; }
+}
+/* Logo « StatnMap » (bleu, fond transparent) éclairci sur le bleu nuit. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .header-inner #logolong img { filter: brightness(1.5) saturate(0.9); }
+}
+html[data-theme="dark"] .header-inner #logolong img { filter: brightness(1.5) saturate(0.9); }
+
+/* Petits écrans : « EN / FR » ne se coupe jamais ; le logo prend moins de marge. */
+#header .outer .lang-switcher.lang-text {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media screen and (max-width: 799px) {
+  #header-main .outer .right-nav,
+  #header-main .outer .lang-switcher-nav {
+    flex-shrink: 0;
+  }
+  .header-inner #logolong {
+    padding: 12px 6px 12px 12px;
+    min-width: 0;
+  }
+}
+@media screen and (max-width: 400px) {
+  .header-inner #logolong img {
+    height: 32px;
+  }
+  .theme-toggle,
+  .search-toggle {
+    width: 36px;
+  }
+}

@@ -110,3 +110,6 @@
 
 [no-translation]
 other = "Page non traduite : aller à l’accueil en anglais"
+
+[theme-toggle]
+other = "Basculer entre thème clair et sombre"

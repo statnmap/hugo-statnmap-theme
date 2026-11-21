@@ -109,3 +109,6 @@
 
 [no-translation]
 other = "Page not translated: go to the French home page"
+
+[theme-toggle]
+other = "Switch between light and dark theme"
