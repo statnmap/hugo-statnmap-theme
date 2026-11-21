@@ -1055,6 +1055,28 @@ a.article-title:hover {
   margin-top: 1.6em;
   margin-bottom: 1.6em;
 }
+/* Listes : même rythme vertical que les paragraphes (line-height 1.6em),
+   un peu d'air entre les éléments, puces dans la couleur des liens. */
+.article-entry ul,
+.article-entry ol {
+  line-height: 1.6em;
+  margin-left: 1.75em;
+  margin-right: 0;
+}
+.article-entry li + li {
+  margin-top: 0.5em;
+}
+.article-entry li > p {
+  margin: 0.5em 0;
+}
+.article-entry li > ul,
+.article-entry li > ol {
+  margin-top: 0.5em;
+  margin-bottom: 0;
+}
+.article-entry li::marker {
+  color: #38b7ea;
+}
 .article-entry img,
 .article-entry video {
   max-width: 100%;
