@@ -17,6 +17,7 @@
       <link href="{{ site.LanguagePrefix }}/{{ .RelPermalink }}" rel="feed" type="application/rss+xml" title="{{ site.Title }}" />
     {{ end }}
     <link rel="canonical" href="{{ .Params.url | absLangURL }}"/>
+    <link rel="stylesheet" href="{{ "css/fonts.css" | absURL }}">
     <link rel="stylesheet" href="{{ "css/style.css" | absURL }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="{{ "css/academicons.min.css" | absURL }}">
@@ -25,8 +26,6 @@
     {{ range .Site.Params.custom_css }}
     <link rel="stylesheet" href="{{ . | absURL }}">
     {{ end }}
-    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400italic,400,600' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Source+Code+Pro' rel='stylesheet' type='text/css'>
     {{ template "_internal/opengraph.html" . }}
     {{ template "_internal/schema.html" . }}
     {{ template "_internal/twitter_cards.html" . }}

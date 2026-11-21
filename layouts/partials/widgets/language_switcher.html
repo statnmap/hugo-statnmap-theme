@@ -23,27 +23,23 @@
     </ul>
   </li>
 {{ else }}
-  <li class="lang-switcher main-dropdown two-lang">  
-    <a class="active" lang="{{ .Site.Language.Lang }}">
-      <img src="/flags/{{ .Site.Language.Lang }}.png" alt="{{ .Site.Language.Lang }}">
-    </a>
-    <ul class="main-dropdown-menu">
-    {{ if .IsTranslated }}
-      {{ range .Translations }}
-          <li><a href="{{ .Permalink }}" lang="{{ .Lang }}">
-            <img src="/flags/{{ .Lang }}.png" alt="{{ .Lang }}">
-          </a></li>
-      {{ end }}
-    {{ else }}
-      {{ range .Site.Languages }}
-        {{ if not (eq .Lang site.Language.Lang) }}
-        <li><a href="" lang="{{ .Lang }}" class="no-translation">
-            <img src="/flags/{{ .Lang }}.png" alt="{{ .Lang }}">
-            <img alt="fr" src="/flags/Flag_NoTr.png" style="position: relative;top: -50%;width: 100%;padding: 0;margin: auto;">
-        </a></li>
-        {{ end }}
-    {{ end }}
-  {{ end }}  
-    </ul>
+  {{/* Deux langues : « FR / EN » en texte (un drapeau désigne un pays, pas une langue).
+       La langue courante est en gras ; l'autre mène à la traduction de la page,
+       ou à l'accueil de cette langue s'il n'y a pas de traduction. */}}
+  <li class="lang-switcher lang-text">
+  {{- range site.Languages }}
+    {{- if eq .Lang site.Language.Lang }}
+    <span class="lang-current" lang="{{ .Lang }}" aria-current="true">{{ upper .Lang }}</span>
+    {{- else }}
+      {{- $lang := .Lang }}
+      {{- with where $.Translations "Lang" $lang }}
+    <a href="{{ (index . 0).RelPermalink }}" lang="{{ $lang }}" hreflang="{{ $lang }}">{{ upper $lang }}</a>
+      {{- else }}
+        {{- with where site.Home.AllTranslations "Lang" $lang }}
+    <a href="{{ (index . 0).RelPermalink }}" lang="{{ $lang }}" hreflang="{{ $lang }}" class="no-translation" title="{{ i18n "no-translation" | default "No translation" }}">{{ upper $lang }}</a>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
   </li>
 {{ end }}

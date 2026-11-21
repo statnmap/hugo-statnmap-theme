@@ -107,3 +107,6 @@
   other = "Merci de citer ce travail avec :"
 [bibtex_citation]
   other = "Citation BibTex :"
+
+[no-translation]
+other = "Page non traduite : aller à l’accueil en anglais"
