@@ -1,0 +1,16 @@
+{{- /*
+  Chemin d'un fichier de static/ suivi d'une empreinte de son contenu : "css/style.css" -> "css/style.css?v=3f2a9c1e".
+  Quand le fichier change, son adresse change : les navigateurs téléchargent la nouvelle version
+  au lieu de garder l'ancienne en cache. Le fichier est cherché dans static/ du site, puis dans celui du thème.
+  Usage : {{ partial "versioned-url" "css/style.css" | absURL }}
+*/ -}}
+{{- $path := . -}}
+{{- $v := "" -}}
+{{- range slice (printf "static/%s" $path) (printf "themes/hugo-statnmap-theme/static/%s" $path) -}}
+  {{- if and (not $v) (fileExists .) -}}
+    {{- $v = substr (readFile . | md5) 0 8 -}}
+  {{- end -}}
+{{- end -}}
+{{- $out := $path -}}
+{{- with $v -}}{{- $out = printf "%s?v=%s" $path . -}}{{- end -}}
+{{- return $out -}}

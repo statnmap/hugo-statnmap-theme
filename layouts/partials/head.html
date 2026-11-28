@@ -56,13 +56,13 @@
     </script>
     {{- end }}
     <link rel="stylesheet" href="{{ "css/fonts.css" | absURL }}">
-    <link rel="stylesheet" href="{{ "css/style.css" | absURL }}">
+    <link rel="stylesheet" href="{{ partial "versioned-url" "css/style.css" | absURL }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="{{ "css/academicons.min.css" | absURL }}">
     {{ partial "head_highlightjs" . }}
     <link rel="stylesheet" href="{{ "fancybox/jquery.fancybox.css" | absURL }}">
     {{ range .Site.Params.custom_css }}
-    <link rel="stylesheet" href="{{ . | absURL }}">
+    <link rel="stylesheet" href="{{ partial "versioned-url" . | absURL }}">
     {{ end }}
     {{ template "_internal/opengraph.html" . }}
     {{ template "_internal/schema.html" . }}

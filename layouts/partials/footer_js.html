@@ -1,5 +1,5 @@
 <script src="{{ "fancybox/jquery.fancybox.pack.js" | absURL }}"></script>
-<script src="{{ "js/script.js" | absURL }}"></script>
+<script src="{{ partial "versioned-url" "js/script.js" | absURL }}"></script>
 
 {{ partial "footer_highlightjs" . }}
 {{ partial "footer_mathjax" . }}
@@ -9,5 +9,5 @@
   <script src="{{ "js/transition.js" | relURL }}"></script>
 {{ end }}
 {{ range .Site.Params.custom_js }}
-<script src="{{ . | relURL }}"></script>
+<script src="{{ partial "versioned-url" . | relURL }}"></script>
 {{ end }}
