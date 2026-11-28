@@ -13,6 +13,13 @@
         {{else}}
             <span class="banner-image banner-none"></span>
         {{ end }}
+        {{/* Mini vignette, affichée seulement sur mobile (voir .related-articles .thumb-image dans style.css) */}}
+        {{ $thumb := .Params.thumbnail | default .Params.banner }}
+        {{ if $thumb }}
+            <span style="background-image:url({{ $thumb | absURL }})" class="thumb-image"></span>
+        {{ else }}
+            <span class="thumb-image banner-none"></span>
+        {{ end }}
       </a>
     </div>
     <span class="title">

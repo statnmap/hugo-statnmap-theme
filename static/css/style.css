@@ -1862,6 +1862,42 @@ ol.toc {
 .related-articles .item-banner .banner-none {
   background-image: url("images/StatnMap-banner-no-image.jpg");
 }
+.related-articles .item-banner .thumb-image {
+    display: none;
+}
+/* Mobile : les articles les uns sous les autres, mini vignette à gauche du titre */
+@media screen and (max-width: 639px) {
+    .related-articles {
+        display: block;
+    }
+    .related-articles ul li ul {
+        width: 100%;
+        float: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+    }
+    .related-articles .item-banner {
+        flex: 0 0 64px;
+        width: 64px;
+        height: 64px;
+    }
+    .related-articles .item-banner .banner-image {
+        display: none;
+    }
+    .related-articles .item-banner .thumb-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        border-radius: 4px;
+    }
+    .related-articles .title a {
+        font-size: 1em;
+    }
+}
 
 /* Main show/hide button */
 #code-folding-buttons {float: right;}
